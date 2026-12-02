@@ -4,3 +4,4 @@ exclude:
     - tree-sitter-kotlin
     - tree-sitter-vb-dotnet
     - tree-sitter-dart
+    - tree-sitter-apex
