@@ -25,7 +25,7 @@ git subtree add --prefix=tree-sitter-kotlin \
   "scripts": {
     "generate": "tree-sitter generate --abi 14",
     "generate:nodeTypes": "npx tsx ../genNodeTypes.ts src/ > nodes.ts && npx prettier --write nodes.ts",
-    "clean:node": "rm binding.gyp && rm -rf bindings/node/",
+    "clean:node": "rm -f binding.gyp && rm -rf bindings/node/",
     "init": "tree-sitter init --update",
     "regenerate": "npm run clean:node && npm run init && npm run generate && npm run generate:nodeTypes"
   },
