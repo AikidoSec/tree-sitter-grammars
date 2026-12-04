@@ -25,7 +25,7 @@ git subtree add --prefix=tree-sitter-kotlin \
   "scripts": {
     "generate": "tree-sitter generate --abi 14",
     "generate:nodeTypes": "npx tsx ../genNodeTypes.ts src/ > nodes.ts && npx prettier --write nodes.ts",
-    "clean:node": "rm binding.gyp && rm -rf bindings/node/",
+    "clean:node": "rm -f binding.gyp && rm -rf bindings/node/",
     "init": "tree-sitter init --update",
     "regenerate": "npm run clean:node && npm run init && npm run generate && npm run generate:nodeTypes"
   },
@@ -169,3 +169,27 @@ Vendored as a flattened snapshot, not a subtree merge, so `git subtree pull` doe
 this grammar. It is maintained here instead: the vendored copy has since diverged substantially
 from upstream (grammar fixes, an external scanner, and a `test/corpus/` suite), so updates are made
 in place rather than pulled.
+
+### Apex
+
+Source: `git@github.com:aheber/tree-sitter-sfapex.git`, commit
+`06b8d2dc9258066df4139592c876bf5c37ce9fe5` (v3.0.2).
+
+Vendored as a flattened snapshot, so `git subtree pull` does **not** work. Upstream is a monorepo
+with four grammars (apex, soql, sosl, sflog); only the Apex grammar is vendored. Inline SOQL/SOSL
+(`[SELECT ...]`, `[FIND ...]`) is part of the Apex grammar itself, so the separate soql/sosl/sflog
+grammars are not needed.
+
+Changes from upstream:
+
+- Copied only `apex/grammar.js`, `apex/test/corpus/` and `common/` (shared SOQL/SOSL rules), plus
+  `LICENSE`. `grammar.js` now requires `./common/...` instead of `../common/...`.
+- Not vendored: highlight/tags queries and their tests. Upstream's apex highlighting depends on
+  the soql/sosl query files.
+- `package.json` and `tree-sitter.json` were rewritten for our build (single grammar, node bindings
+  only, pinned toolchain), and the package is named `tree-sitter-apex`.
+- `test/corpus/ending-sensitive-{crlf,lf}.txt` are marked `:skip`. They use the `:cst` test format,
+  which needs tree-sitter CLI >= 0.26, while we pin 0.25.10. Remove `:skip` once the CLI is bumped.
+
+To update, copy the same files from a newer upstream commit, re-apply the changes above, run
+`npm run regenerate`, and update the commit hash here.

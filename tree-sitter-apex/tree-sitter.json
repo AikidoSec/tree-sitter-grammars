@@ -1,0 +1,41 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "apex",
+      "camelcase": "Apex",
+      "title": "Apex",
+      "scope": "source.apex",
+      "file-types": [
+        "cls",
+        "trigger",
+        "apex"
+      ],
+      "injection-regex": "^apex$",
+      "class-name": "TreeSitterApex"
+    }
+  ],
+  "metadata": {
+    "version": "3.0.2",
+    "license": "MIT",
+    "description": "Apex grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Anthony Heber",
+        "email": "anthony@heber.dev"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/aheber/tree-sitter-sfapex"
+    }
+  },
+  "bindings": {
+    "c": false,
+    "go": false,
+    "node": true,
+    "python": false,
+    "rust": false,
+    "swift": false,
+    "zig": false
+  }
+}
